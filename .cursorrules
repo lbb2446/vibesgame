@@ -1,0 +1,29 @@
+# Cursor Rules for this project
+
+## Hard Constraints
+- Do not create or modify README or other documentation files unless explicitly requested.
+- Avoid changing configuration files unless explicitly requested (e.g., `electron-builder.json`, `vite.config.js`, `tsconfig*.json`, `package.json`, scripts).
+- Preserve existing code style and indentation; do not reformat unrelated code.
+- Keep edits minimal and localized; no broad refactors unless asked.
+- Do not add dependencies unless strictly necessary and requested.
+
+## Project Context
+- Main process code in `src/main/` (TypeScript, Electron, DB helpers in `database.ts`, `game-database.ts`).
+- Renderer code in `src/renderer/` (Vue 3 + Vite).
+- Safe IPC exposure via `src/main/preload.ts`; types in `src/renderer/typings/`.
+
+## Editing Guidance
+- Use explicit types for public APIs; avoid `any`.
+- Prefer clear names, early returns, and shallow nesting.
+- Add brief comments only where non-obvious, focusing on "why".
+- For IPC: route logic in main modules, expose minimal API via preload, keep channel names and payload types centralized and typed.
+- For DB: extend existing helpers; avoid scattered ad-hoc SQL.
+
+## Operational Guidance
+- Do not alter packaging/signing or platform scripts unless asked.
+- Do not auto-upgrade dependencies.
+- Keep changes reversible and test TypeScript build for edited areas.
+
+## When In Doubt
+- Choose the smallest change that satisfies the request.
+- If a change would affect configs or documentation, skip it unless the request is explicit.
