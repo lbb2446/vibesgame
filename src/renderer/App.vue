@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import UserManager from './components/UserManager.vue';
+import GameManager from './components/GameManager.vue';
 
 // 发送消息到主进程
 window.electronAPI.sendMessage('Hello from App.vue!');
@@ -8,6 +9,7 @@ window.electronAPI.sendMessage('Hello from App.vue!');
 <template>
   <div id="app">
     <UserManager />
+    <GameManager />
   </div>
 </template>
 

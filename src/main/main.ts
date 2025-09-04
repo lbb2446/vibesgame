@@ -1,6 +1,7 @@
 import {app, BrowserWindow, ipcMain, session} from 'electron';
 import {join} from 'path';
 import { databaseManager, User } from './database';
+import { gameDatabaseManager, Character } from './game-database';
 
 function createWindow () {
   const mainWindow = new BrowserWindow({
@@ -25,6 +26,8 @@ function createWindow () {
 app.whenReady().then(() => {
   // 初始化数据库
   databaseManager.init();
+  // 初始化角色数据库
+  gameDatabaseManager.init();
   
   createWindow();
 
@@ -49,6 +52,7 @@ app.whenReady().then(() => {
 app.on('window-all-closed', function () {
   // 关闭数据库连接
   databaseManager.close();
+  gameDatabaseManager.close();
   if (process.platform !== 'darwin') app.quit()
 });
 
@@ -71,6 +75,27 @@ ipcMain.handle('db:deleteUser', async (event, id: number) => {
 
 ipcMain.handle('db:searchUsers', async (event, query: string) => {
   return databaseManager.searchUsers(query);
+});
+
+// 角色数据库相关的IPC通信
+ipcMain.handle('game:getAllCharacters', async () => {
+  return gameDatabaseManager.getAllCharacters();
+});
+
+ipcMain.handle('game:addCharacter', async (event, character: Omit<Character, 'id' | 'created_at'>) => {
+  return gameDatabaseManager.addCharacter(character);
+});
+
+ipcMain.handle('game:updateCharacter', async (event, id: number, updates: Partial<Omit<Character, 'id' | 'created_at'>>) => {
+  return gameDatabaseManager.updateCharacter(id, updates);
+});
+
+ipcMain.handle('game:deleteCharacter', async (event, id: number) => {
+  return gameDatabaseManager.deleteCharacter(id);
+});
+
+ipcMain.handle('game:searchCharacters', async (event, query: string) => {
+  return gameDatabaseManager.searchCharacters(query);
 });
 
 ipcMain.on('message', (event, message) => {
